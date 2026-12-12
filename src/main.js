@@ -4,6 +4,7 @@ import { CARS } from './data/cars.js';
 import { Track } from './world/track.js';
 import { Game } from './game.js';
 import { drawTrackMap } from './ui/hud.js';
+import { setupArduinoPanel } from './ui/arduinoPanel.js';
 
 const canvas = document.getElementById('view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -147,6 +148,7 @@ function loop(now) {
 }
 
 buildMenu();
+setupArduinoPanel();
 applyQuality('high');
 requestAnimationFrame(loop);
 

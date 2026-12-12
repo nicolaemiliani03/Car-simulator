@@ -35,10 +35,25 @@ Apri http://localhost:5173, scegli circuito, vettura e impostazioni, poi **IN PI
 
 Con il cambio automatico, tieni premuto il freno da fermo per inserire la retromarcia.
 
+## Arduino Nano + IMU come volante
+
+Il simulatore legge un Arduino Nano con MPU6050 (GY-521) via **Web Serial** (Chrome o Edge), usando il firmware del Playbook del workshop (`firmware/playbook/playbook.ino`, 115200 baud, righe `roll:…,pitch:…,yaw:…`).
+
+Collegamenti MPU6050: VCC → 5V, GND → GND, SCL → A5, SDA → A4. Encoder EC11 facoltativo: A → D5, B → D6, C → GND, pulsante → A0 e GND.
+
+1. Carica il firmware sul Nano e lascia la scheda ferma per 1 secondo all'accensione (calibrazione del giroscopio).
+2. Chiudi il Monitor seriale di Arduino IDE.
+3. Nel menu, sezione **04 Arduino · IMU**, premi **Connetti scheda** e scegli la porta.
+4. Tieni la breadboard dritta e premi **Calibra centro**; ruotala come un volante e verifica la barra dello sterzo (usa *Asse sterzo* e *Inverti sterzo* se gira al contrario).
+5. Facoltativo: *Gas / freno → Inclinazione IMU* per accelerare inclinando in avanti e frenare inclinando indietro.
+
+In gara **C** (o *Calibra IMU* nel menu di pausa) ricentra lo sterzo. La tastiera resta attiva e ha la precedenza quando premuta. Con l'encoder, ogni scatto cambia marcia e il pulsante è il freno a mano.
+
 ## Struttura
 
 - `src/physics/` — modello pneumatico e veicolo
 - `src/world/` — circuito (campionamento, superfici), scenario, texture procedurali
 - `src/cockpit/` — abitacolo e strumentazione
 - `src/data/` — definizioni di vetture e circuiti
+- `src/arduino.js`, `src/ui/arduinoPanel.js` — lettura seriale dell'IMU e pannello di configurazione
 - `src/game.js`, `src/main.js`, `src/ui/` — ciclo di gioco, menu, HUD

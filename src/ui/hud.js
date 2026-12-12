@@ -1,3 +1,5 @@
+import { arduino } from '../arduino.js';
+
 export function formatTime(t) {
   if (t == null) return '--:--.---';
   const m = Math.floor(t / 60);
@@ -57,16 +59,17 @@ export class Hud {
         <div class="rpm-bar"><div id="h-rpm"></div></div>
         <div class="pedals"><div class="pedal"><div id="h-thr"></div></div><div class="pedal brake"><div id="h-brk"></div></div></div>
       </div>
+      <div id="h-imu" class="hud-imu hidden">IMU</div>
       <div class="hud-track">${track.def.name} · ${spec.name}</div>
       <div id="h-lights" class="start-lights hidden"><i></i><i></i><i></i></div>
       <div id="h-msg" class="hud-msg"></div>
-      <div class="hud-help">W/S gas-freno · A/D sterzo · E/Q marce · Spazio freno a mano · Z/X/B guarda · R rientra · H HUD · Esc pausa</div>
+      <div class="hud-help">W/S gas-freno · A/D sterzo · E/Q marce · Spazio freno a mano · Z/X/B guarda · R rientra · C centra IMU · H HUD · Esc pausa</div>
     `;
     this.el = (id) => this.root.querySelector('#' + id);
     this.els = {
       lap: this.el('h-lap'), time: this.el('h-time'), last: this.el('h-last'), best: this.el('h-best'),
       delta: this.el('h-delta'), list: this.el('h-list'), gear: this.el('h-gear'), speed: this.el('h-speed'),
-      rpm: this.el('h-rpm'), thr: this.el('h-thr'), brk: this.el('h-brk'), msg: this.el('h-msg'), lights: this.el('h-lights'),
+      rpm: this.el('h-rpm'), thr: this.el('h-thr'), brk: this.el('h-brk'), msg: this.el('h-msg'), lights: this.el('h-lights'), imu: this.el('h-imu'),
     };
     // minimap background
     const map = this.el('h-map');
@@ -135,6 +138,7 @@ export class Hud {
     E.thr.style.height = (car.throttleEff * 100).toFixed(0) + '%';
     E.brk.style.height = (game.input.state.brake * 100).toFixed(0) + '%';
 
+    E.imu.classList.toggle('hidden', !arduino.active);
     // minimap with car marker
     const c = this.mapCtx;
     c.clearRect(0, 0, 240, 240);

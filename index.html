@@ -36,6 +36,36 @@
             <select id="opt-quality"><option value="high">Alta</option><option value="medium">Media</option><option value="low">Bassa</option></select>
           </label>
         </div>
+        <h2><span>04</span> Arduino · IMU</h2>
+        <div class="arduino" id="arduino-panel">
+          <div class="ard-head">
+            <span class="ard-dot" id="ard-dot"></span>
+            <div class="ard-status"><b id="ard-label">Non connesso</b><small id="ard-sub">Arduino Nano + MPU6050 · firmware Playbook · 115200 baud</small></div>
+            <button id="ard-connect" class="ard-btn">Connetti scheda</button>
+          </div>
+          <div class="ard-live">
+            <div class="ard-meter"><span>Sterzo</span><div class="meter center"><i id="ard-steer"></i></div><b id="ard-steer-val">0°</b></div>
+            <div class="ard-meter"><span>Pedali</span><div class="meter center"><i id="ard-pedal"></i></div><b id="ard-pedal-val">—</b></div>
+          </div>
+          <div class="options ard-opts">
+            <label class="opt"><span>Asse sterzo</span>
+              <select id="ard-steer-axis"><option value="roll">Roll</option><option value="pitch">Pitch</option><option value="yaw">Yaw</option></select>
+            </label>
+            <label class="opt"><span>Inverti sterzo</span><input type="checkbox" id="ard-steer-inv" /></label>
+            <label class="opt"><span>Rotazione per sterzo pieno <b id="ard-range-val">90°</b></span><input type="range" id="ard-range" min="20" max="180" value="90" /></label>
+            <label class="opt"><span>Morbidezza <b id="ard-smooth-val">50%</b></span><input type="range" id="ard-smooth" min="0" max="100" value="50" /></label>
+            <label class="opt"><span>Gas / freno</span>
+              <select id="ard-pedals"><option value="keyboard">Tastiera</option><option value="imu">Inclinazione IMU</option></select>
+            </label>
+            <label class="opt"><span>Asse pedali</span>
+              <select id="ard-pedal-axis"><option value="pitch">Pitch</option><option value="roll">Roll</option><option value="yaw">Yaw</option></select>
+            </label>
+            <label class="opt"><span>Inverti pedali</span><input type="checkbox" id="ard-pedal-inv" /></label>
+            <label class="opt"><span>Inclinazione per gas pieno <b id="ard-prange-val">30°</b></span><input type="range" id="ard-prange" min="10" max="60" value="30" /></label>
+          </div>
+          <button id="ard-calib" class="ard-btn wide">Calibra centro (tieni la scheda dritta e ferma)</button>
+          <div class="ard-hint">Tieni la breadboard come un volante. All'accensione il firmware calibra il giroscopio: lascia la scheda ferma per 1 secondo. In gara: <b>C</b> ricentra lo sterzo. Se c'è l'encoder, ogni scatto cambia marcia e il pulsante è il freno a mano. Chiudi il Monitor seriale di Arduino IDE prima di connettere.</div>
+        </div>
         <button id="start-btn" class="start-btn">IN PISTA <span>→</span></button>
         <div class="controls-help">
           <b>Comandi</b> W/↑ acceleratore · S/↓ freno (tieni premuto da fermo per la retro) · A D/← → sterzo ·
@@ -52,6 +82,7 @@
     <div class="pause-box">
       <h2>PAUSA</h2>
       <button id="pause-resume">Riprendi</button>
+      <button id="pause-calib">Calibra IMU (centro)</button>
       <button id="pause-restart">Riparti</button>
       <button id="pause-exit">Torna al menu</button>
     </div>

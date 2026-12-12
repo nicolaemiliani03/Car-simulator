@@ -1,4 +1,6 @@
-// Keyboard + gamepad / steering wheel input with realistic smoothing for keyboard.
+// Keyboard + gamepad / steering wheel + Arduino IMU input, with realistic
+// smoothing for keyboard.
+import { arduino } from './arduino.js';
 
 export class Input {
   constructor() {
@@ -76,6 +78,20 @@ export class Input {
       }
       break;
     }
+    // Arduino Nano + IMU held like a steering wheel (keyboard still wins when pressed)
+    const imu = arduino.read(dt);
+    this.usingImu = !!imu;
+    if (imu) {
+      if (!left && !right) s.steer = imu.steer;
+      if (imu.throttle !== null && !up && !down) {
+        s.throttle = imu.throttle;
+        s.brake = imu.brake;
+      }
+      s.handbrake = s.handbrake || imu.handbrake;
+    }
+    // encoder detents shift gears
+    while (arduino.pendingShift > 0) { this.pressed.add('PadUp'); arduino.pendingShift--; }
+    while (arduino.pendingShift < 0) { this.pressed.add('PadDown'); arduino.pendingShift++; }
     return s;
   }
 

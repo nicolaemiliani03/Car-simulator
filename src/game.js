@@ -6,6 +6,7 @@ import { Cockpit } from './cockpit/cockpit.js';
 import { Input } from './input.js';
 import { CarAudio } from './audio.js';
 import { Hud, formatTime } from './ui/hud.js';
+import { arduino } from './arduino.js';
 
 const PHYSICS_DT = 1 / 1000;
 
@@ -43,6 +44,8 @@ export class Game {
     this.countdown = 3.2;
 
     document.getElementById('pause-resume').onclick = () => this.setPaused(false);
+    document.getElementById('pause-calib').onclick = () => { arduino.calibrate(); this.hud.message('IMU CALIBRATA', 1.2); };
+    arduino.pendingShift = 0;
     document.getElementById('pause-restart').onclick = () => { this.setPaused(false); this.restart(); };
     document.getElementById('pause-exit').onclick = () => this.exit();
   }
@@ -120,6 +123,7 @@ export class Game {
     if (inp.wasPressed('KeyG')) { car.aids.autoGear = !car.aids.autoGear; this.hud.message(car.aids.autoGear ? 'CAMBIO AUTOMATICO' : 'CAMBIO MANUALE', 1.2); }
     if (inp.wasPressed('KeyT')) { car.aids.tcs = !car.aids.tcs; this.hud.message(car.aids.tcs ? 'TCS ON' : 'TCS OFF', 1.2); }
     if (inp.wasPressed('KeyY')) { car.aids.abs = !car.aids.abs; this.hud.message(car.aids.abs ? 'ABS ON' : 'ABS OFF', 1.2); }
+    if (inp.wasPressed('KeyC') && arduino.active) { arduino.calibrate(); this.hud.message('IMU CALIBRATA', 1.2); }
     if (inp.wasPressed('KeyM')) { this.muted = !this.muted; this.audio.setVolume(this.muted ? 0 : this.options.volume); }
     inp.endFrame();
 
