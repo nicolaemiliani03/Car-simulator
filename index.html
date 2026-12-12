@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asfalto — Driving Simulator</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <section id="menu">
+    <div class="menu-bg"></div>
+    <header class="menu-header">
+      <div class="brand"><span class="brand-mark"></span>ASFALTO<small>driving simulator</small></div>
+      <div class="menu-sub">Scegli circuito e vettura · vista dall'abitacolo</div>
+    </header>
+    <main class="menu-body">
+      <div class="menu-col">
+        <h2><span>01</span> Circuito</h2>
+        <div id="track-list" class="card-grid"></div>
+      </div>
+      <div class="menu-col">
+        <h2><span>02</span> Vettura</h2>
+        <div id="car-list" class="car-list"></div>
+        <h2><span>03</span> Impostazioni</h2>
+        <div class="options">
+          <label class="opt"><span>Cambio</span>
+            <select id="opt-gear"><option value="auto">Automatico</option><option value="manual">Manuale (E / Q)</option></select>
+          </label>
+          <label class="opt"><span>ABS</span><input type="checkbox" id="opt-abs" checked /></label>
+          <label class="opt"><span>Controllo trazione</span><input type="checkbox" id="opt-tcs" checked /></label>
+          <label class="opt"><span>Campo visivo <b id="fov-val">68°</b></span><input type="range" id="opt-fov" min="50" max="90" value="68" /></label>
+          <label class="opt"><span>Volume</span><input type="range" id="opt-vol" min="0" max="100" value="60" /></label>
+          <label class="opt"><span>Qualità grafica</span>
+            <select id="opt-quality"><option value="high">Alta</option><option value="medium">Media</option><option value="low">Bassa</option></select>
+          </label>
+        </div>
+        <button id="start-btn" class="start-btn">IN PISTA <span>→</span></button>
+        <div class="controls-help">
+          <b>Comandi</b> W/↑ acceleratore · S/↓ freno (tieni premuto da fermo per la retro) · A D/← → sterzo ·
+          E / Q marcia su/giù · Spazio freno a mano · Z / X guarda a sinistra/destra · B guarda dietro ·
+          R rientra in pista · G/T/Y cambio/TCS/ABS · M muto · Esc pausa. Supporta gamepad e volanti (Gamepad API).
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <div id="loading" class="hidden"><div class="spinner"></div><div id="loading-text">Preparazione del circuito…</div></div>
+  <div id="hud" class="hidden"></div>
+  <div id="pause" class="hidden">
+    <div class="pause-box">
+      <h2>PAUSA</h2>
+      <button id="pause-resume">Riprendi</button>
+      <button id="pause-restart">Riparti</button>
+      <button id="pause-exit">Torna al menu</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
